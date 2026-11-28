@@ -1,0 +1,408 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Application</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #191919;
+  color: #f1f1f1;
+}
+
+header {
+  padding: 22px;
+  border-bottom: 1px solid #282828;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #8798ff;
+}
+
+.container {
+  max-width: 600px;
+  margin: 35px auto;
+  padding: 25px;
+}
+
+.card {
+  background: #202020;
+  padding: 28px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 32px;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+p {
+  color: #aaa;
+}
+
+label {
+  display: block;
+  margin-top: 25px;
+  margin-bottom: 12px;
+}
+
+input, select, textarea {
+  width: 100%;
+  background: #414141;
+  border: 1px solid #555;
+  color: white;
+  padding: 18px;
+  border-radius: 9px;
+  font-size: 16px;
+}
+
+input[type="range"] {
+  padding: 0;
+  accent-color: #8996ff;
+}
+
+button {
+  width: 100%;
+  padding: 17px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #16004e, #34005c);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.value {
+  color: #8996ff;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.payment {
+  padding: 22px;
+  border: 1px solid #444;
+  border-radius: 12px;
+  margin-top: 30px;
+}
+
+.hidden {
+  display: none;
+}
+
+.progress {
+  display: flex;
+  gap: 10px;
+  margin: 35px 0;
+}
+
+.progress div {
+  flex: 1;
+  height: 5px;
+  background: #333;
+  border-radius: 5px;
+}
+
+.progress .active {
+  background: #5656ff;
+}
+
+.small {
+  color: #999;
+  font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo"><span>Demo</span> Finance</div>
+  <div>☰</div>
+</header>
+
+<div class="container">
+
+<!-- HOME PAGE -->
+<div id="home">
+
+  <div class="card">
+    <h1>Get Your Loan Estimate Fast</h1>
+    <p style="text-align:center">
+      Simple calculations · Flexible terms · Easy application
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Loan Calculator</h2>
+
+    <div class="row">
+      <label>Loan Amount</label>
+      <span class="value" id="amountText">$5,000</span>
+    </div>
+
+    <input type="range" id="amount"
+      min="100" max="5000" step="100" value="5000">
+
+    <div class="row small">
+      <span>$100</span>
+      <span>$5,000</span>
+    </div>
+
+    <br>
+
+    <div class="row">
+      <label>Loan Term</label>
+      <span class="value" id="termText">12 months</span>
+    </div>
+
+    <input type="range" id="term"
+      min="6" max="60" step="6" value="12">
+
+    <div class="row small">
+      <span>6 months</span>
+      <span>60 months</span>
+    </div>
+
+    <div class="payment">
+      <div class="row">
+        <span>Monthly Payment</span>
+        <span class="value" id="payment">$450</span>
+      </div>
+    </div>
+
+    <button onclick="openApplication()">APPLY NOW</button>
+  </div>
+
+  <div class="card">
+    <h3>⚡ Simple process</h3>
+    <p>Explore your estimated payment and review the application process.</p>
+  </div>
+
+</div>
+
+<!-- APPLICATION PAGE -->
+<div id="application" class="hidden">
+
+  <div class="card">
+
+    <h1>Loan Application</h1>
+    <p style="text-align:center">Step 1 of 3</p>
+
+    <div class="progress">
+      <div class="active"></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <label>Loan Type</label>
+    <select id="loanType">
+      <option>Personal Loan</option>
+      <option>Business Loan</option>
+      <option>Emergency Loan</option>
+      <option>Education Loan</option>
+    </select>
+
+    <label>Loan Amount ($)</label>
+    <input type="number" id="applicationAmount" value="5000">
+
+    <label>Loan Term</label>
+    <select id="applicationTerm">
+      <option>6 Months</option>
+      <option>12 Months</option>
+      <option>18 Months</option>
+      <option>24 Months</option>
+      <option>36 Months</option>
+      <option>48 Months</option>
+      <option>60 Months</option>
+    </select>
+
+    <label>Purpose of Loan</label>
+    <textarea rows="4" id="purpose"
+      placeholder="What will you use the loan for?"></textarea>
+
+    <button onclick="nextStep()">CONTINUE</button>
+
+    <button onclick="goHome()" style="background:#333">
+      BACK
+    </button>
+
+  </div>
+
+</div>
+
+<!-- STEP 2 -->
+<div id="step2" class="hidden">
+
+  <div class="card">
+    <h1>Application Details</h1>
+    <p style="text-align:center">Step 2 of 3</p>
+
+    <div class="progress">
+      <div class="active"></div>
+      <div class="active"></div>
+      <div></div>
+    </div>
+
+    <label>Full Name</label>
+    <input id="fullName" placeholder="Enter full name">
+
+    <label>Contact Email</label>
+    <input id="email" type="email" placeholder="Enter email address">
+
+    <button onclick="nextStep3()">CONTINUE</button>
+
+    <button onclick="backStep1()" style="background:#333">
+      BACK
+    </button>
+  </div>
+
+</div>
+
+<!-- STEP 3 -->
+<div id="step3" class="hidden">
+
+  <div class="card">
+    <h1>Review</h1>
+    <p style="text-align:center">Step 3 of 3</p>
+
+    <div class="progress">
+      <div class="active"></div>
+      <div class="active"></div>
+      <div class="active"></div>
+    </div>
+
+    <div id="review"></div>
+
+    <button onclick="submitDemo()">SUBMIT APPLICATION</button>
+
+    <button onclick="backStep2()" style="background:#333">
+      BACK
+    </button>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+
+// Calculator
+const amount = document.getElementById("amount");
+const term = document.getElementById("term");
+
+function calculate() {
+  let a = Number(amount.value);
+  let t = Number(term.value);
+
+  // Demo calculation (no interest)
+  let monthly = a / t;
+
+  document.getElementById("amountText").innerText =
+    "$" + a.toLocaleString();
+
+  document.getElementById("termText").innerText =
+    t + " months";
+
+  document.getElementById("payment").innerText =
+    "$" + monthly.toFixed(2);
+}
+
+amount.addEventListener("input", calculate);
+term.addEventListener("input", calculate);
+
+calculate();
+
+// Navigation
+function openApplication() {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("application").classList.remove("hidden");
+
+  document.getElementById("applicationAmount").value = amount.value;
+}
+
+function goHome() {
+  document.getElementById("application").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+}
+
+function nextStep() {
+  document.getElementById("application").classList.add("hidden");
+  document.getElementById("step2").classList.remove("hidden");
+}
+
+function backStep1() {
+  document.getElementById("step2").classList.add("hidden");
+  document.getElementById("application").classList.remove("hidden");
+}
+
+function nextStep3() {
+  let name = document.getElementById("fullName").value;
+  let email = document.getElementById("email").value;
+
+  if (!name || !email) {
+    alert("Please fill in the required fields.");
+    return;
+  }
+
+  document.getElementById("step2").classList.add("hidden");
+  document.getElementById("step3").classList.remove("hidden");
+
+  document.getElementById("review").innerHTML = `
+    <p>Loan Type: ${document.getElementById("loanType").value}</p>
+    <p>Amount: $${document.getElementById("applicationAmount").value}</p>
+    <p>Term: ${document.getElementById("applicationTerm").value}</p>
+    <p>Purpose: ${document.getElementById("purpose").value}</p>
+    <p>Name: ${name}</p>
+    <p>Email: ${email}</p>
+  `;
+}
+
+function backStep2() {
+  document.getElementById("step3").classList.add("hidden");
+  document.getElementById("step2").classList.remove("hidden");
+}
+
+function submitDemo() {
+  alert("Demo completed. This page does not transmit or store your information.");
+}
+
+</script>
+
+</body>
+</html>
